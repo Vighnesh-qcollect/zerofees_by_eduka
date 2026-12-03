@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zero Fees by Eduka — Confirmed Leads for Educators &amp; Education Value Assurance for Parents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111110;
+      --ink-soft: #2A2A27;
+      --paper: #F4F2EA;
+      --paper-deep: #EAE7DC;
+      --white: #FFFFFF;
+      --lime: #d89258;
+      --lime-hover: #7e5936;
+      --mute: #595851;
+      --line: #C7C3B6;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-sm: 0 2px 10px rgba(17, 17, 16, .04);
+      --shadow-md: 0 14px 36px rgba(17, 17, 16, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .w {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 242, 234, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(17, 17, 16, 0.09);
+    }
+
+    header .w {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mute);
+      border-left: 1.5px solid var(--line);
+      padding-left: 12px;
+      line-height: 1.25;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 8px 2px;
+      transition: color .15s ease;
+      position: relative;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font: 700 14.5px 'Inter', sans-serif;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(17, 17, 16, .14);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.lime {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn.lime:hover {
+      background: var(--lime-hover);
+    }
+
+    .btn.out {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn.out:hover {
+      background: rgba(17, 17, 16, .06);
+    }
+
+    .btn.white-out {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    .btn.white-out:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: var(--lime);
+    }
+
+    /* Mobile Menu Button */
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: 14px 20px 22px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 12px 4px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(17, 17, 16, .08);
+    }
+
+    /* Typography & Layout */
+    h1 {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin: 0 0 16px;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+      font-size: 16.5px;
+      color: #33332F;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .sec {
+      padding: 84px 0;
+    }
+
+    .g2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .g3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid rgba(17, 17, 16, .08);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dark {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    .dark p {
+      color: #D8D6CC;
+    }
+
+    .lime-card {
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+
+    .lime-card p {
+      color: var(--ink);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid rgba(17, 17, 16, .1);
+      font-weight: 600;
+      font-size: 13.5px;
+      margin: 0 8px 8px 0;
+    }
+
+    .tag::before {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* Hero & Interactive Calculator */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.18fr 1.02fr;
+      gap: 44px;
+      align-items: center;
+      padding: 60px 0 80px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .calc-card {
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .calc-pill {
+      background: rgba(212, 240, 60, .16);
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .calc-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, .08);
+      padding: 5px;
+      border-radius: 14px;
+      margin: 18px 0 20px;
+    }
+
+    .calc-tab {
+      background: transparent;
+      border: 0;
+      color: #D8D6CC;
+      font: 700 13.5px 'Inter', sans-serif;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .calc-tab.active {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: var(--white);
+      font: 600 12.5px 'Inter', sans-serif;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Banner */
+    .banner-lime {
+      background: var(--lime);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .banner-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    /* Steps & Plans */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 56px;
+      margin-top: 32px;
+    }
+
+    .step {
+      display: flex;
+      gap: 18px;
+      padding: 22px 0;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .plan:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .plan .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(17, 17, 16, .08);
+      margin-bottom: 14px;
+    }
+
+    .plan.dark .badge {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .plan .big {
+      font-size: 58px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .amt {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #BDBAAE;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Trust Centre Accordion */
+    .faq-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0;
+    }
+
+    .faq-pill {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .16);
+      color: #E5E3DA;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font: 600 13.5px 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    .faq-pill.active {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--white);
+      padding: 20px 24px;
+      font: 700 16.5px 'Inter', sans-serif;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 24px 20px;
+      color: #D8D6CC;
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Dual Registration Switcher & Forms */
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .role-tab {
+      text-align: left;
+      background: var(--white);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 24px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .role-tab:hover {
+      border-color: var(--ink);
+    }
+
+    .role-tab.active {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-md);
+    }
+
+    .role-tab .r-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .role-tab.active .r-badge {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .role-tab h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+    }
+
+    .role-tab p {
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .role-tab.active p {
+      color: #D8D6CC;
+    }
+
+    .reg-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .f {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      height: 48px;
+      border: 1.5px solid #9B988C;
+      border-radius: 12px;
+      padding: 0 14px;
+      font: 400 15.5px 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    textarea {
+      height: 92px;
+      padding: 12px 14px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(212, 240, 60, .45);
+    }
+
+    .chk {
+      flex-direction: row;
+      gap: 12px;
+      font-weight: 400;
+      align-items: flex-start;
+      line-height: 1.5;
+      margin-top: 14px;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+
+    .chk input {
+      height: 20px;
+      width: 20px;
+      flex: none;
+      margin-top: 2px;
+    }
+
+    /* Multipage View Switching */
+    .view {
+      display: none;
+      animation: fadeIn .22s ease-out;
+    }
+
+    .view.on {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Checklist list */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    .check-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 52px 0;
+      border-top: 1.5px solid rgba(17, 17, 16, .12);
+      background: var(--paper-deep);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand img {
+      height: 46px;
+      width: auto;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .note {
+      font-size: 13px;
+      max-width: 620px;
+      color: var(--mute);
+      line-height: 1.6;
+    }
+
+    @media(max-width: 960px) {
+
+      .hero,
+      .steps,
+      .banner-grid,
+      .reg-grid,
+      .role-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul,
+      .brand-sub {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .sec {
+        padding: 56px 0;
+      }
+
+      .w {
+        padding: 0 20px;
+      }
+
+      .hero {
+        padding: 40px 0 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="w">
+      <a class="brand" href="#home" aria-label="Zero Fees home">
+        <img
+          src="data:image/png;base64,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"
+          alt="Zero Fees Logo">
+        <span class="brand-sub">By Eduka<br>Education Ecosystem</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#home" data-route="home" class="active">Home</a></li>
+          <li><a href="#parents" data-route="parents">For Parents &amp; Students</a></li>
+          <li><a href="#partners" data-route="partners">For Institutes &amp; Tutors</a></li>
+          <li><a href="#how-trust" data-route="how-trust">How It Works &amp; FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn lime" href="#register">Register Interest</a>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"
+            stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#parents" onclick="closeMenu()">For Parents &amp; Students</a>
+      <a href="#partners" onclick="closeMenu()">For Institutes, Schools &amp; Tutors</a>
+      <a href="#how-trust" onclick="closeMenu()">How It Works &amp; Trust Centre</a>
+      <a href="#register" onclick="closeMenu()" style="border-bottom:0;color:#111">Register Interest →</a>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: HOME ==================== -->
+  <main id="v-home" class="view on">
+    <section class="w hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> By Eduka &middot; Win-Win Education Model</div>
+        <h1>Education that assures value for parents and confirmed leads for educators.</h1>
+        <p style="margin:22px 0 0;font-size:18.5px;max-width:570px">
+          Parents pay regular fees to Zero Fees partner schools, coaching institutes, and tutors—and receive
+          <strong>25%, 50%, or 100%</strong> back over 7 years. Families never lose money on education, while partner
+          educators gain high-intent, confirmed student enrollments.
+        </p>
+        <div class="hero-cta">
+          <a class="btn lime" href="#register" onclick="selectRegRole('student')">Register as Parent / Student</a>
+          <a class="btn out" href="#register" onclick="selectRegRole('partner')">Register as Institute / Tutor</a>
+        </div>
+        <div style="margin-top:28px">
+          <span class="tag">Parents never lose money</span>
+          <span class="tag">Confirmed enrollment leads</span>
+          <span class="tag">Zero extra platform fee</span>
+        </div>
+      </div>
+
+      <!-- Interactive 7-Year Benefit Calculator -->
+      <div class="card dark calc-card">
+        <div class="calc-header">
+          <span
+            style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#D8D6CC">Interactive
+            Benefit Calculator</span>
+          <span class="calc-pill" id="calcBadge">50% Annual Plan</span>
+        </div>
+
+        <div>
+          <label style="color:#D8D6CC;font-size:13px">
+            Enter Eligible Annual Fee (₹)
+            <input type="number" id="feeInput" value="25000" min="1000" step="1000" oninput="updateCalculator()"
+              style="margin-top:6px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:18px">
+          </label>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="setFeePreset(15000)">₹15,000</button>
+            <button type="button" class="preset-btn" onclick="setFeePreset(25000)">₹25,000</button>
+            <button type="button" class="preset-btn" onclick="setFeePreset(50000)">₹50,000</button>
+            <button type="button" class="preset-btn" onclick="setFeePreset(100000)">₹1,00,000</button>
+          </div>
+        </div>
+
+        <div class="calc-tabs" role="tablist" aria-label="Select money-back option">
+          <button type="button" class="calc-tab" data-opt="25" onclick="setPreview(25)">25% Monthly</button>
+          <button type="button" class="calc-tab active" data-opt="50" onclick="setPreview(50)">50% Annual</button>
+          <button type="button" class="calc-tab" data-opt="100" onclick="setPreview(100)">100% End</button>
+        </div>
+
+        <div
+          style="padding:20px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(212,240,60,.28)">
+          <p style="font-size:13.5px;color:#D8D6CC">Total future money-back benefit created</p>
+          <div id="calcBenefit"
+            style="font-size:50px;font-weight:900;letter-spacing:-.04em;color:var(--lime);line-height:1.08;margin-top:4px">
+            ₹12,500</div>
+          <p id="calcSchedule" style="font-size:13.5px;margin-top:10px;color:#E5E3DA">₹1,786 paid annually over 7 years,
+            subject to programme terms.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clarifier Banner -->
+    <section class="sec banner-lime" style="padding:56px 0">
+      <div class="w banner-grid">
+        <h2 style="margin:0">“Zero Fees” means zero financial loss—not unverified free classes.</h2>
+        <p style="font-size:18px;color:var(--ink)">
+          Parents pay the regular fee directly to the educational institution, coaching institute, or tutor through
+          Eduka. Because you receive <strong>25% to 100% back</strong> with zero registration or membership fees, your
+          family never loses money and stays assured on the quality of education delivered.
+        </p>
+      </div>
+    </section>
+
+    <!-- Dual Ecosystem Value Proposition -->
+    <section class="sec">
+      <div class="w">
+        <div class="eyebrow"><span class="dot"></span> Built for Both Sides of Education</div>
+        <h2>Why institutions and families choose Zero Fees</h2>
+        <div class="g2" style="margin-top:32px">
+          <!-- For Coaching Institutes, Educational Institutions & Tutors -->
+          <div class="card dark">
+            <span class="calc-pill" style="display:inline-block;margin-bottom:14px">For Coaching Institutes, Schools
+              &amp; Tutors</span>
+            <h3 style="font-size:26px;margin-bottom:12px">Confirmed Lead Generation &amp; Higher Admissions</h3>
+            <p style="margin-bottom:20px">
+              Stand out in a crowded education market without discounting your tuition fees. Parents actively prefer
+              Zero Fees partners because of the built-in money-back flexibility.
+            </p>
+            <ul class="check-list" style="color:#E5E3DA">
+              <li><span class="check-icon">✓</span><span><strong>Confirmed Student Leads:</strong> High-intent parents
+                  actively choose Zero Fees partners over non-partner competitors.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>100% Upfront Fee Collection:</strong> Eligible annual
+                  or course fees are paid upfront before classes begin.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>Zero Fee Discounting Required:</strong> Retain your
+                  full fee structure while offering unmatched financial relief to families.</span></li>
+            </ul>
+            <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+              <a class="btn lime" href="#register" onclick="selectRegRole('partner')">Register Institute / Tutor</a>
+              <a class="btn white-out" href="#partners">Explore Partner Benefits</a>
+            </div>
+          </div>
+
+          <!-- For Parents & Students -->
+          <div class="card">
+            <span
+              style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--lime);margin-bottom:14px">For
+              Parents &amp; Students</span>
+            <h3 style="font-size:26px;margin-bottom:12px">Education Value Assurance — Never Lose Money</h3>
+            <p style="margin-bottom:20px">
+              Invest in your child’s academic growth with complete financial peace of mind. Every partner institute and
+              tutor is vetted, and your fee generates a documented money-back benefit.
+            </p>
+            <ul class="check-list">
+              <li><span class="check-icon">✓</span><span><strong>Assured Value of Education:</strong> Vetted partner
+                  schools, coaching centres, and tutors committed to measurable learning outcomes.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>Zero Money Lost:</strong> Recover 25%, 50%, or up to
+                  100% of your eligible tuition fee on a transparent 7-year schedule.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>Direct &amp; Transparent:</strong> Fees go straight to
+                  your chosen educator; benefit certificates are tracked inside the Eduka app.</span></li>
+            </ul>
+            <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+              <a class="btn" href="#register" onclick="selectRegRole('student')">Register Student Interest</a>
+              <a class="btn out" href="#parents">Explore Parent Assurance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 2: FOR PARENTS & STUDENTS ==================== -->
+  <main id="v-parents" class="view">
+    <section class="w" style="padding:56px 0 36px">
+      <div class="eyebrow"><span class="dot"></span> For Parents &amp; Students</div>
+      <h1>Assured value of education. Zero money lost.</h1>
+      <p style="font-size:18.5px;max-width:740px;margin-top:18px">
+        Choosing a school, coaching institute, or private tutor is a major financial commitment. With Zero Fees by
+        Eduka, parents gain confidence that every rupee spent on eligible education delivers academic quality and a
+        structured money-back return.
+      </p>
+      <div class="hero-cta">
+        <a class="btn lime" href="#register" onclick="selectRegRole('student')">Register Student Interest</a>
+        <a class="btn out" href="#how-trust">Read the 170-Question FAQ</a>
+      </div>
+    </section>
+
+    <!-- 3 Value Assurance Pillars -->
+    <section class="sec" style="padding-top:36px">
+      <div class="w">
+        <div class="g3">
+          <div class="card">
+            <h3>1. Protected Family Finances</h3>
+            <p>Unlike conventional fee payments that are gone forever, your eligible tuition payment creates a formal
+              digital benefit record returning 25%, 50%, or 100% over 7 years—so you never lose money.</p>
+          </div>
+          <div class="card dark">
+            <h3 style="color:var(--lime)">2. Vetted Education Quality</h3>
+            <p>Zero Fees partners with accountable schools, coaching institutes, and tutors. Parents can enrol with
+              confidence knowing the institution stands behind its educational value.</p>
+          </div>
+          <div class="card">
+            <h3>3. Zero Extra Charges</h3>
+            <p>There is no registration fee, no platform subscription, and no deduction from your tuition fee. Your full
+              fee goes directly toward your child’s classes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Money-Back Plans -->
+    <section class="sec"
+      style="background:var(--white);border-top:1px solid rgba(17,17,16,.08);border-bottom:1px solid rgba(17,17,16,.08)">
+      <div class="w">
+        <div class="eyebrow"><span class="dot"></span> Three Money-Back Options</div>
+        <h2>Choose how your family receives the benefit</h2>
+        <div class="g3" style="margin-top:32px">
+          <div class="card plan" style="background:var(--paper)">
+            <div>
+              <span class="badge">Monthly Cashflow</span>
+              <div class="big">25%</div>
+              <h3 style="margin-top:14px">Money back, monthly</h3>
+              <p>25% of the eligible fee, paid in 84 monthly instalments over 7 years.</p>
+            </div>
+            <div class="amt"><span>On ₹25,000 fee</span><span>→ ₹6,250</span></div>
+          </div>
+
+          <div class="card plan dark">
+            <div>
+              <span class="badge">Most Selected</span>
+              <div class="big" style="color:var(--lime)">50%</div>
+              <h3 style="margin-top:14px">Money back, annually</h3>
+              <p>50% of the eligible fee, paid in 7 annual instalments over 7 years.</p>
+            </div>
+            <div class="amt" style="border-color:#444"><span>On ₹25,000 fee</span><span style="color:var(--lime)">→
+                ₹12,500</span></div>
+          </div>
+
+          <div class="card plan" style="background:var(--paper)">
+            <div>
+              <span class="badge">Full Recovery</span>
+              <div class="big">100%</div>
+              <h3 style="margin-top:14px">Money back, at maturity</h3>
+              <p>100% of the eligible fee, paid in full at the end of the 7th year.</p>
+            </div>
+            <div class="amt"><span>On ₹25,000 fee</span><span>→ ₹25,000</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conditions Stated Plainly -->
+    <section class="sec">
+      <div class="w">
+        <div class="eyebrow"><span class="dot"></span> Clear &amp; Honest Terms</div>
+        <h2>What parents should know before enrolling</h2>
+        <div class="g3" style="margin-top:28px">
+          <div class="card">
+            <h3>Eligible tuition fees only</h3>
+            <p>Benefits apply to core tuition/course fees. Optional charges like transport, uniforms, or printed books
+              are clearly separated upfront.</p>
+          </div>
+          <div class="card">
+            <h3>Upfront payment through Eduka</h3>
+            <p>The eligible annual or course fee is paid upfront via Eduka before the academic term starts, and settles
+              directly to your chosen institution or tutor.</p>
+          </div>
+          <div class="card lime-card">
+            <h3>Ready to express interest?</h3>
+            <p style="margin-bottom:16px">Register your child’s details to check partner schools, coaching centres, and
+              tutors near you.</p><a class="btn" href="#register" onclick="selectRegRole('student')">Register Student
+              Now →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 3: FOR INSTITUTES, COACHING & TUTORS ==================== -->
+  <main id="v-partners" class="view">
+    <section class="w" style="padding:56px 0 36px">
+      <div class="eyebrow"><span class="dot"></span> For Coaching Institutes, Educational Institutions &amp; Tutors
+      </div>
+      <h1>Confirmed lead generation powered by Zero Fees flexibility.</h1>
+      <p style="font-size:18.5px;max-width:780px;margin-top:18px">
+        Parents are strongly incentivised to choose an educational partner that offers Zero Fees money-back flexibility.
+        Partner with Eduka to convert parent inquiries into confirmed, upfront-paid admissions without slashing your
+        course fees.
+      </p>
+      <div class="hero-cta">
+        <a class="btn lime" href="#register" onclick="selectRegRole('partner')">Register as a Partner Institution /
+          Tutor</a>
+        <a class="btn out" href="#how-trust">See Partner Settlement Flow</a>
+      </div>
+    </section>
+
+    <!-- 3 Partner Categories -->
+    <section class="sec" style="padding-top:32px">
+      <div class="w">
+        <div class="eyebrow"><span class="dot"></span> Who Can Partner</div>
+        <h2>Tailored for every learning provider</h2>
+        <div class="g3" style="margin-top:28px">
+          <div class="card">
+            <span
+              style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)">Category
+              01</span>
+            <h3 style="margin-top:6px">Coaching Institutes</h3>
+            <p style="margin-bottom:14px">JEE, NEET, UPSC, foundation, skill-development, and test-prep academies
+              looking to boost batch occupancy.</p>
+            <ul class="check-list">
+              <li><span class="check-icon">✓</span><span>Higher inquiry-to-admission conversion</span></li>
+              <li><span class="check-icon">✓</span><span>Upfront batch fee settlement</span></li>
+            </ul>
+          </div>
+
+          <div class="card dark">
+            <span
+              style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--lime)">Category
+              02</span>
+            <h3 style="margin-top:6px">Educational Institutions</h3>
+            <p style="margin-bottom:14px">K–12 schools, PU colleges, and degree institutions seeking predictable
+              enrollment growth and timely annual fee collection.</p>
+            <ul class="check-list" style="color:#E5E3DA">
+              <li><span class="check-icon">✓</span><span>Confirmed parent preference in your locality</span></li>
+              <li><span class="check-icon">✓</span><span>Reduced fee defaults and late receivables</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span
+              style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)">Category
+              03</span>
+            <h3 style="margin-top:6px">Individual Tutors</h3>
+            <p style="margin-bottom:14px">Home tutors, online educators, and boutique subject specialists building trust
+              with local parents.</p>
+            <ul class="check-list">
+              <li><span class="check-icon">✓</span><span>Stand out with institutional-grade parent trust</span></li>
+              <li><span class="check-icon">✓</span><span>Verified student leads in your subject area</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Lead & Revenue Estimator -->
+    <section class="sec"
+      style="background:var(--white);border-top:1px solid rgba(17,17,16,.08);border-bottom:1px solid rgba(17,17,16,.08)">
+      <div class="w">
+        <div class="banner-grid">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Partner Growth Advantage</div>
+            <h2>Why parents choose Zero Fees partners first</h2>
+            <p style="margin-bottom:16px">
+              When comparing two institutes or tutors of similar academic reputation, parents naturally select the
+              partner where they recover <strong>25% to 100% of their fee</strong> and carry zero risk of losing money.
+            </p>
+            <p>
+              Instead of spending heavily on unverified ad clicks, you offer parents tangible financial value while
+              Eduka handles the benefit administration and payout lifecycle.
+            </p>
+          </div>
+
+          <div class="card dark">
+            <span class="calc-pill" style="display:inline-block;margin-bottom:14px">Partner Enrollment Impact
+              Estimator</span>
+            <div style="display:grid;gap:14px">
+              <label style="color:#D8D6CC;font-size:13px">
+                New Confirmed Students via Zero Fees
+                <input type="number" id="partnerLeadsInput" value="40" min="1" oninput="updatePartnerCalc()"
+                  style="margin-top:6px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;font-weight:700">
+              </label>
+              <label style="color:#D8D6CC;font-size:13px">
+                Average Annual / Course Fee per Student (₹)
+                <input type="number" id="partnerFeeInput" value="30000" min="1000" step="1000"
+                  oninput="updatePartnerCalc()"
+                  style="margin-top:6px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;font-weight:700">
+              </label>
+            </div>
+            <div
+              style="margin-top:20px;padding:18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(212,240,60,.3)">
+              <p style="font-size:13px;color:#D8D6CC">Estimated Upfront Fee Volume Generated</p>
+              <div id="partnerGrossOut"
+                style="font-size:40px;font-weight:900;color:var(--lime);letter-spacing:-.03em;margin-top:4px">₹12,00,000
+              </div>
+              <p style="font-size:12.5px;color:#B8B6AC;margin-top:6px">Collected upfront prior to academic commencement,
+                subject to partner agreement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 4: HOW IT WORKS & TRUST CENTRE ==================== -->
+  <main id="v-how-trust" class="view">
+    <section class="sec" style="padding-top:56px">
+      <div class="w">
+        <div class="eyebrow"><span class="dot"></span> Transparent Ecosystem Workflow</div>
+        <h2>How Zero Fees works for families and educators</h2>
+        <div class="steps">
+          <div class="step"><span class="step-num">01</span>
+            <div>
+              <h3>Educator Onboarding</h3>
+              <p>Schools, coaching institutes, and tutors register as verified Zero Fees partners to unlock confirmed
+                parent leads.</p>
+            </div>
+          </div>
+          <div class="step"><span class="step-num">02</span>
+            <div>
+              <h3>Parent &amp; Student Registration</h3>
+              <p>Parents register their interest for an eligible partner institution or tutor and select their preferred
+                25%, 50%, or 100% benefit plan.</p>
+            </div>
+          </div>
+          <div class="step"><span class="step-num">03</span>
+            <div>
+              <h3>KYC &amp; Nominee Setup</h3>
+              <p>Complete straightforward identity verification and designate a family nominee for complete protection.
+              </p>
+            </div>
+          </div>
+          <div class="step"><span class="step-num">04</span>
+            <div>
+              <h3>Upfront Fee Payment via Eduka</h3>
+              <p>Parents pay the eligible annual or course fee upfront through Eduka, settling directly to the educator.
+              </p>
+            </div>
+          </div>
+          <div class="step"><span class="step-num">05</span>
+            <div>
+              <h3>Digital Benefit Certificate</h3>
+              <p>A formal record is issued in the Eduka app specifying the exact money-back amount, schedule, and
+                maturity date.</p>
+            </div>
+          </div>
+          <div class="step"><span class="step-num">06</span>
+            <div>
+              <h3>Scheduled Payouts</h3>
+              <p>Payouts are processed automatically on schedule—ensuring parents never lose money while enjoying
+                quality education.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card"
+          style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+          <div>
+            <span
+              style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)">Funding
+              Model</span>
+            <h3 style="margin:4px 0 0">Where the money-back benefit comes from</h3>
+          </div>
+          <p style="max-width:740px">
+            Parents pay the educator. Partner institutions, coaching centres, and tutors separately pay Eduka an agreed
+            partner commission for confirmed student enrollments. Eduka allocates a portion of its earnings to fund the
+            parent’s future money-back benefit. Nothing is deducted from your tuition fee.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Parent & Partner Trust Centre -->
+    <section class="sec dark">
+      <div class="w">
+        <div class="eyebrow" style="color:var(--lime)"><span class="dot" style="background:var(--lime)"></span> Trust
+          Centre &amp; FAQ</div>
+        <h2>Plain-language answers before you register</h2>
+        <p style="max-width:720px">Search or filter key questions covering parent value assurance, confirmed leads for
+          institutes and tutors, payouts, and safeguards.</p>
+
+        <div style="margin-top:24px;max-width:520px">
+          <input type="search" id="faqSearch"
+            placeholder="Search questions (e.g. coaching, tutor, refund, 100%, fee)..." oninput="filterFaqs()"
+            style="width:100%;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff">
+        </div>
+
+        <div class="faq-filters">
+          <button type="button" class="faq-pill active" onclick="setFaqCat('all', this)">All Questions</button>
+          <button type="button" class="faq-pill" onclick="setFaqCat('parents', this)">Parents &amp; Value
+            Assurance</button>
+          <button type="button" class="faq-pill" onclick="setFaqCat('partners', this)">Institutes, Coaching &amp;
+            Tutors</button>
+          <button type="button" class="faq-pill" onclick="setFaqCat('money', this)">Money-Back &amp; Safety</button>
+        </div>
+
+        <div id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 5: REGISTRATION PORTAL ==================== -->
+  <main id="v-register" class="view">
+    <section class="w" style="padding:48px 0 28px">
+      <div class="eyebrow"><span class="dot"></span> Expression of Interest Portal</div>
+      <h1 style="font-size:clamp(34px,4.4vw,54px)">Register for the Zero Fees Model</h1>
+      <p style="font-size:18px;max-width:760px;margin-top:14px">
+        Select your profile below. Parents and students can register interest for assured-value education, while
+        coaching institutes, educational institutions, and tutors can apply to unlock confirmed student leads.
+      </p>
+    </section>
+
+    <section class="w" style="padding-bottom:84px">
+      <!-- Role Selector Tabs -->
+      <div class="role-tabs" role="tablist" aria-label="Choose Registration Type">
+        <button type="button" class="role-tab active" id="tab-student" onclick="selectRegRole('student')">
+          <span class="r-badge">For Families</span>
+          <h3>Parent / Student Registration</h3>
+          <p>Register interest to enrol with a Zero Fees partner and recover 25%–100% of eligible fees.</p>
+        </button>
+
+        <button type="button" class="role-tab" id="tab-partner" onclick="selectRegRole('partner')">
+          <span class="r-badge">For Educators &amp; Institutions</span>
+          <h3>Coaching Institute, School &amp; Tutor Registration</h3>
+          <p>Join as a Zero Fees partner to receive confirmed leads from parents seeking fee flexibility.</p>
+        </button>
+      </div>
+
+      <div class="reg-grid">
+        <!-- Left Column: Active Registration Form -->
+        <div>
+          <!-- FORM A: STUDENT / PARENT REGISTRATION -->
+          <form id="form-student" class="card" onsubmit="handleFormSubmit(event, 'student')">
+            <div class="eyebrow"><span class="dot"></span> Student &amp; Parent Interest Form</div>
+            <h3>Register your child for Zero Fees</h3>
+            <p>Zero registration fee. Our team will connect you with verified partner schools, coaching institutes, and
+              tutors in your city.</p>
+
+            <div class="f">
+              <label>Student’s Full Name *<input name="studentName" required
+                  placeholder="Enter student's full name"></label>
+              <label>Current Class / Target Exam *<input name="gradeOrCourse" required
+                  placeholder="e.g. Class 8, JEE, NEET, Foundation"></label>
+              <label>Preferred Education Category *
+                <select name="eduCategory" required>
+                  <option value="School / Educational Institution">School / Educational Institution</option>
+                  <option value="Coaching Institute">Coaching Institute (Competitive / Academic)</option>
+                  <option value="Individual / Home Tutor">Individual / Home Tutor</option>
+                  <option value="Multiple / Open to Options">Multiple / Open to Options</option>
+                </select>
+              </label>
+              <label>Preferred Institute / School / Tutor Name (Optional)<input name="preferredPartner"
+                  placeholder="Type name if already shortlisted"></label>
+              <label>Parent / Guardian Full Name *<input name="parentName" required
+                  placeholder="Your full name"></label>
+              <label>Mobile Number *<input name="parentPhone" type="tel" required placeholder="+91 98765 43210"></label>
+              <label>Email Address *<input name="parentEmail" type="email" required
+                  placeholder="parent@example.com"></label>
+              <label>City &amp; Locality *<input name="parentCity" required
+                  placeholder="e.g. Bengaluru, Indiranagar"></label>
+              <label>Preferred Money-Back Option *
+                <select name="planChoice" required>
+                  <option value="50% Annual (7 Years)">50% Money Back — Paid Annually (7 Years)</option>
+                  <option value="25% Monthly (84 Months)">25% Money Back — Paid Monthly (84 Months)</option>
+                  <option value="100% End of 7th Year">100% Money Back — Paid at End of 7th Year</option>
+                </select>
+              </label>
+              <label>Estimated Annual / Course Fee (₹)<input name="estFee" type="number"
+                  placeholder="e.g. 35000"></label>
+            </div>
+
+            <label class="chk"><input type="checkbox" required>I understand Zero Fees is not free education; I pay the
+              regular fee directly to the partner educator and receive a 25%–100% money-back benefit on
+              schedule.</label>
+            <label class="chk"><input type="checkbox" required>I consent to Eduka contacting me with verified partner
+              institutions, coaching centres, or tutors matching my child’s requirements.</label>
+
+            <div style="margin-top:26px">
+              <button type="submit" class="btn lime">Submit Student Interest Registration →</button>
+            </div>
+          </form>
+
+          <!-- FORM B: COACHING INSTITUTE / INSTITUTION / TUTOR REGISTRATION -->
+          <form id="form-partner" class="card" style="display:none" onsubmit="handleFormSubmit(event, 'partner')">
+            <div class="eyebrow"><span class="dot"></span> Educator &amp; Institution Partner Form</div>
+            <h3>Partner with Zero Fees for Confirmed Leads</h3>
+            <p>Attract parents who are actively looking for Zero Fees flexibility and convert inquiries into
+              upfront-paid enrollments.</p>
+
+            <div class="f">
+              <label>Organization / Tutor Type *
+                <select name="partnerType" required>
+                  <option value="Coaching Institute">Coaching Institute</option>
+                  <option value="Educational Institution (School / College)">Educational Institution (School / College)
+                  </option>
+                  <option value="Individual Tutor / Private Educator">Individual Tutor / Private Educator</option>
+                </select>
+              </label>
+              <label>Institute / Institution / Tutor Brand Name *<input name="orgName" required
+                  placeholder="e.g. Apex Scholars Academy"></label>
+              <label>Contact Person Name &amp; Role *<input name="contactPerson" required
+                  placeholder="e.g. Rajesh Sharma, Director"></label>
+              <label>Official Mobile Number *<input name="partnerPhone" type="tel" required
+                  placeholder="+91 98765 43210"></label>
+              <label>Official Email Address *<input name="partnerEmail" type="email" required
+                  placeholder="admissions@institute.edu.in"></label>
+              <label>City &amp; Campus Area *<input name="partnerCity" required
+                  placeholder="e.g. Pune, Kothrud"></label>
+              <label>Courses / Grades Offered *<input name="coursesOffered" required
+                  placeholder="e.g. Grades 1–12, IIT-JEE, NEET, Spoken English"></label>
+              <label>Current Student Capacity / Batch Size *
+                <select name="batchSize" required>
+                  <option value="1–50 Students (Individual / Boutique)">1–50 Students (Individual / Boutique)</option>
+                  <option value="51–250 Students (Growing Institute)">51–250 Students (Growing Institute)</option>
+                  <option value="251–1,000 Students (Established Campus)">251–1,000 Students (Established Campus)
+                  </option>
+                  <option value="1,000+ Students (Multi-Branch / Large Institution)">1,000+ Students (Multi-Branch /
+                    Large Institution)</option>
+                </select>
+              </label>
+              <label>Average Annual / Course Tuition Fee (₹) *<input name="avgTuition" type="number" required
+                  placeholder="e.g. 45000"></label>
+              <label>Target Confirmed Leads Needed<input name="targetLeads" type="number" placeholder="e.g. 50"></label>
+            </div>
+
+            <div style="margin-top:18px">
+              <label>Additional Details / Accreditation Notes (Optional)
+                <textarea name="partnerNotes"
+                  placeholder="Share your key results, faculty highlights, or academic calendar dates..."></textarea>
+              </label>
+            </div>
+
+            <label class="chk"><input type="checkbox" required>I confirm that I represent this coaching institute,
+              educational institution, or tutoring practice and wish to onboard onto the Zero Fees confirmed-lead
+              model.</label>
+            <label class="chk"><input type="checkbox" required>I agree to be contacted by the Eduka Partner Onboarding
+              team to finalize commission and student enrollment terms.</label>
+
+            <div style="margin-top:26px">
+              <button type="submit" class="btn lime">Submit Partner Interest Registration →</button>
+            </div>
+          </form>
+
+          <!-- Confirmation Receipt Card -->
+          <div id="regSuccess" class="card" style="display:none;text-align:center;padding:48px 32px">
+            <div
+              style="width:58px;height:58px;border-radius:50%;background:var(--lime);color:var(--ink);font-size:28px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px">
+              ✓</div>
+            <h2 id="successTitle">Registration Received</h2>
+            <p id="successMsg" style="max-width:540px;margin:0 auto 18px"></p>
+            <div
+              style="display:inline-block;background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:12px 20px;font-weight:800;font-size:15px;margin-bottom:24px">
+              Reference ID: <span id="refIdDisplay">ZF-2026-0000</span>
+            </div>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+              <button type="button" class="btn out" onclick="resetRegistration()">Register Another Entry</button>
+              <a class="btn" href="#home">Back to Home</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contextual Assurance Sidebar -->
+        <aside id="regSidebar">
+          <!-- Sidebar content dynamically updated by JS based on role -->
+        </aside>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="card" style="margin-top:28px;background:#f7f9f3;border:1px solid rgba(47,76,22,.14)">
+        <div class="eyebrow"><span class="dot"></span> Contact ZeroFees Education</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px">
+          <div><strong>Email</strong><br><a href="mailto:namasthe@zerofeeseducation.in"
+              style="color:inherit;text-decoration:none">namasthe@zerofeeseducation.in</a></div>
+          <div><strong>Phone</strong><br><a href="tel:+919180826528" style="color:inherit;text-decoration:none">+91
+              91808 26528</a></div>
+          <div><strong>Office</strong><br>9th Floor, RMZ Latitude,<br>Hebbal, Bangalore – 560024</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w footer-grid">
+      <div class="footer-brand">
+        <a href="#home" aria-label="Zero Fees home">
+          <img
+            src="data:image/png;base64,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"
+            alt="Zero Fees Logo">
+        </a>
+        <span style="font-size:13px;font-weight:700;color:var(--mute)">An initiative by Eduka</span>
+      </div>
+
+      <div>
+        <div class="footer-links" style="margin-bottom:14px">
+          <a href="#home">Home</a>
+          <a href="#parents">For Parents &amp; Students</a>
+          <a href="#partners">For Institutes &amp; Tutors</a>
+          <a href="#how-trust">How It Works &amp; FAQ</a>
+          <a href="#register">Register Interest</a>
+        </div>
+        <div style="margin-top:18px;line-height:1.7;font-size:14px">
+          <strong style="color:var(--ink)">Contact ZeroFees Education</strong><br>
+          <a href="mailto:namasthe@zerofeeseducation.in" style="color:inherit">namasthe@zerofeeseducation.in</a>
+          &nbsp;·&nbsp;<br>
+          <a href="tel:+919180826528" style="color:inherit">+91 91808 26528</a><br>
+          9th Floor, RMZ Latitude, Hebbal<br>
+          Bangalore – 560024
+        </div>
+        <p class="note">Programme terms depend on the signed partner and enrolment agreements. Zero Fees is a structured
+          money-back benefit created from Eduka’s partner earnings—not an unverified discount or an investment scheme.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Interactive Fee Calculator
+    let currentOpt = 50;
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+    function setFeePreset(val) {
+      document.getElementById('feeInput').value = val;
+      updateCalculator();
+    }
+    function setPreview(opt) {
+      currentOpt = opt;
+      document.querySelectorAll('.calc-tab').forEach(t => {
+        t.classList.toggle('active', Number(t.dataset.opt) === opt);
+      });
+      updateCalculator();
+    }
+    function updateCalculator() {
+      const fee = Math.max(0, Number(document.getElementById('feeInput').value) || 0);
+      const badge = document.getElementById('calcBadge');
+      const benefit = document.getElementById('calcBenefit');
+      const schedule = document.getElementById('calcSchedule');
+      if (currentOpt === 25) {
+        const total = fee * 0.25;
+        const monthly = total / 84;
+        badge.textContent = '25% Monthly Plan';
+        benefit.textContent = formatINR(total);
+        schedule.textContent = `Approx. ${formatINR(monthly)}/month paid over 84 months (7 years), subject to programme terms.`;
+      } else if (currentOpt === 50) {
+        const total = fee * 0.50;
+        const annual = total / 7;
+        badge.textContent = '50% Annual Plan';
+        benefit.textContent = formatINR(total);
+        schedule.textContent = `Approx. ${formatINR(annual)}/year paid over 7 years, subject to programme terms.`;
+      } else {
+        const total = fee;
+        badge.textContent = '100% End Plan';
+        benefit.textContent = formatINR(total);
+        schedule.textContent = `Paid in full (${formatINR(total)}) at the end of the 7th year, subject to programme terms.`;
+      }
+    }
+
+    // 2. Partner Lead & Revenue Estimator
+    function updatePartnerCalc() {
+      const leads = Math.max(0, Number(document.getElementById('partnerLeadsInput').value) || 0);
+      const fee = Math.max(0, Number(document.getElementById('partnerFeeInput').value) || 0);
+      document.getElementById('partnerGrossOut').textContent = formatINR(leads * fee);
+    }
+
+    // 3. Trust Centre Searchable FAQ
+    const faqs = [
+      { cat: 'parents', q: 'How are parents assured on the value of education and never losing money?', a: 'Parents enrol only with vetted Zero Fees partner institutions, coaching centres, and tutors. Your tuition fee is paid directly toward your child’s classes while creating a documented 25%, 50%, or 100% money-back benefit over 7 years—so your family never loses money.' },
+      { cat: 'partners', q: 'How does Zero Fees generate confirmed leads for coaching institutes, schools, and tutors?', a: 'Parents actively prefer institutions and tutors that offer Zero Fees money-back flexibility because it lowers their net financial risk. Eduka connects high-intent parents directly to registered partners, driving confirmed, upfront-paid admissions without requiring fee discounts.' },
+      { cat: 'parents', q: 'Does “Zero Fees” mean classes are free?', a: 'No. You pay the regular eligible tuition or course fee upfront through Eduka. It is called Zero Fees because you pay zero extra registration, membership, or processing charges, and you recover 25% to 100% of your eligible fee on schedule.' },
+      { cat: 'partners', q: 'Can individual tutors and smaller coaching centres register?', a: 'Yes. Individual tutors, subject specialists, coaching academies, and K–12/higher-education institutions can all register their interest to join the Zero Fees partner network.' },
+      { cat: 'money', q: 'Where does the money-back benefit come from?', a: 'Parents pay the tuition fee directly to the educator. Partner institutions, coaching centres, and tutors separately pay Eduka an agreed partner commission for confirmed student leads. Eduka uses part of its earnings to fund your scheduled money-back benefit.' },
+      { cat: 'money', q: 'What are the three payout schedules available to parents?', a: 'Parents can choose between 25% back paid monthly over 84 months (7 years), 50% back paid annually over 7 years, or 100% back paid in full at the end of the 7th year.' }
+    ];
+    let activeFaqCat = 'all';
+    function setFaqCat(cat, btn) {
+      activeFaqCat = cat;
+      document.querySelectorAll('.faq-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterFaqs();
+    }
+    function filterFaqs() {
+      const q = (document.getElementById('faqSearch').value || '').toLowerCase().trim();
+      const list = document.getElementById('faqList');
+      const filtered = faqs.filter(item => {
+        const catOk = activeFaqCat === 'all' || item.cat === activeFaqCat;
+        const textOk = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+      if (!filtered.length) {
+        list.innerHTML = '<div class="faq-item" style="padding:20px 24px;color:#D8D6CC">No matching questions found. Try clearing your search filter.</div>';
+        return;
+      }
+      list.innerHTML = filtered.map((item, idx) => `
+    <div class="faq-item ${idx === 0 ? 'open' : ''}">
+      <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        <span>${item.q}</span>
+        <span style="color:var(--lime);font-size:20px">+</span>
+      </button>
+      <div class="faq-a">${item.a}</div>
+    </div>
+  `).join('');
+    }
+    filterFaqs();
+
+    // 4. Dual-Role Registration Switcher & Submission
+    let activeRole = 'student';
+    function selectRegRole(role) {
+      activeRole = role;
+      document.getElementById('tab-student').classList.toggle('active', role === 'student');
+      document.getElementById('tab-partner').classList.toggle('active', role === 'partner');
+      document.getElementById('form-student').style.display = role === 'student' ? 'block' : 'none';
+      document.getElementById('form-partner').style.display = role === 'partner' ? 'block' : 'none';
+      document.getElementById('regSuccess').style.display = 'none';
+
+      const sidebar = document.getElementById('regSidebar');
+      if (role === 'student') {
+        sidebar.innerHTML = `
+      <div class="card dark" style="margin-bottom:20px">
+        <h3 style="color:var(--lime)">Parent Value Assurance</h3>
+        <p>You never lose money on education. Your eligible fee goes directly to your chosen institution or tutor while generating a 25%, 50%, or 100% money-back benefit tracked in the Eduka app.</p>
+      </div>
+      <div class="card lime-card" style="margin-bottom:20px">
+        <h3>Zero Registration Fee</h3>
+        <p>Expressing interest is completely free. You review the exact eligible fee, payout schedule, and maturity date before making any payment.</p>
+      </div>
+      <div class="card">
+        <h3>Registering multiple children?</h3>
+        <p>Each child receives an independent benefit certificate and schedule. Submit a separate interest entry for each student.</p>
+      </div>
+    `;
+      } else {
+        sidebar.innerHTML = `
+      <div class="card dark" style="margin-bottom:20px">
+        <h3 style="color:var(--lime)">Confirmed Lead Generation</h3>
+        <p>Parents actively choose Zero Fees partners because of the money-back flexibility. Convert high-intent parent inquiries into confirmed, upfront-paid admissions.</p>
+      </div>
+      <div class="card lime-card" style="margin-bottom:20px">
+        <h3>Protect Your Tuition Pricing</h3>
+        <p>No need to offer heavy discounts. You receive your full eligible course or annual fee upfront before classes start.</p>
+      </div>
+      <div class="card">
+        <h3>Fast Partner Onboarding</h3>
+        <p>Once registered, Eduka verifies your institution or tutor profile, agrees on partner commission terms, and lists you for parent enrollments.</p>
+      </div>
+    `;
+      }
+    }
+    selectRegRole('student');
+
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwlbMUxaEn44UnNYQZWNYSW5Risd7g0h43dKckzDWG1zEO4Wn77NHhW5xVQl-0C6zVY0A/exec";
+
+    async function handleFormSubmit(e, role) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const code = Math.floor(1000 + Math.random() * 9000);
+      const refId = (role === 'student' ? 'ZF-STU-2026-' : 'ZF-PTR-2026-') + code;
+
+      const formData = new FormData(form);
+      formData.append('role', role);
+      formData.append('refId', refId);
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+
+        document.getElementById('form-student').style.display = 'none';
+        document.getElementById('form-partner').style.display = 'none';
+        const box = document.getElementById('regSuccess');
+        const title = document.getElementById('successTitle');
+        const msg = document.getElementById('successMsg');
+        const ref = document.getElementById('refIdDisplay');
+
+        if (role === 'student') {
+          title.textContent = 'Student Interest Registered';
+          msg.textContent = 'Thank you. Eduka will match your child with verified Zero Fees partner schools, coaching institutes, or tutors and share your exact money-back schedule before you pay.';
+        } else {
+          title.textContent = 'Partner Interest Registered';
+          msg.textContent = 'Thank you. Our Partner Onboarding team will reach out shortly to verify your institution or tutor profile and activate confirmed parent lead generation.';
+        }
+        ref.textContent = refId;
+        box.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        alert('Submission failed. Please check your internet connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
+
+    function resetRegistration() {
+      document.getElementById('form-student').reset();
+      document.getElementById('form-partner').reset();
+      selectRegRole(activeRole);
+    }
+
+    // 5. Multipage Hash Routing & Mobile Drawer
+    function closeMenu() {
+      document.getElementById('mobileNav').classList.remove('open');
+      document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+    }
+    (function () {
+      const menuBtn = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      menuBtn.addEventListener('click', function () {
+        const open = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      const routes = ['home', 'parents', 'partners', 'how-trust', 'register'];
+      function route() {
+        const h = (location.hash || '#home').replace('#', '');
+        const active = routes.includes(h) ? h : 'home';
+        routes.forEach(r => {
+          const el = document.getElementById('v-' + r);
+          if (el) el.classList.toggle('on', r === active);
+        });
+        document.querySelectorAll('nav a[data-route]').forEach(a => {
+          a.classList.toggle('active', a.dataset.route === active);
+        });
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener('hashchange', route);
+      route();
+    })();
+  </script>
+</body>
+
+</html>
